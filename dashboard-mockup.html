@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Intelligence — Dashboard Mockup</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&display=swap');
+  
+  :root {
+    --bg: #FAFAFA;
+    --card: #FFFFFF;
+    --border: #E8E8E8;
+    --text: #1A1A2E;
+    --text-secondary: #6B7280;
+    --accent: #E94560;
+    --accent-light: #FEF2F4;
+    --green: #10B981;
+    --green-light: #ECFDF5;
+    --orange: #F59E0B;
+    --orange-light: #FFFBEB;
+    --blue: #3B82F6;
+    --blue-light: #EFF6FF;
+    --purple: #8B5CF6;
+    --purple-light: #F5F3FF;
+    --sidebar: #1A1A2E;
+    --sidebar-text: #94A3B8;
+    --sidebar-active: #E94560;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Assistant', sans-serif; background: var(--bg); color: var(--text); direction: rtl; min-height: 100vh; }
+
+  .layout { display: flex; min-height: 100vh; }
+
+  .sidebar {
+    width: 240px; background: var(--sidebar); padding: 24px 16px; display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; right: 0; z-index: 10;
+  }
+  .sidebar .logo { color: white; font-size: 18px; font-weight: 700; padding: 0 8px 24px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+  .sidebar .logo span { background: var(--accent); width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .sidebar nav { display: flex; flex-direction: column; gap: 4px; }
+  .sidebar nav a {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); color: var(--sidebar-text); text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.15s;
+  }
+  .sidebar nav a:hover { background: rgba(255,255,255,0.06); color: white; }
+  .sidebar nav a.active { background: rgba(233,69,96,0.12); color: var(--sidebar-active); }
+  .sidebar nav a .icon { width: 20px; text-align: center; font-size: 16px; }
+  .sidebar .user-section { margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 10px; }
+  .sidebar .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 14px; }
+  .sidebar .user-info { color: var(--sidebar-text); font-size: 13px; }
+  .sidebar .user-info .name { color: white; font-weight: 500; }
+
+  .main { margin-right: 240px; flex: 1; padding: 32px 40px; }
+
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
+  .header h1 { font-size: 26px; font-weight: 700; }
+  .header p { color: var(--text-secondary); font-size: 14px; margin-top: 4px; }
+  .header .actions { display: flex; gap: 10px; }
+  .btn { padding: 10px 20px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: white; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 6px; }
+  .btn:hover { border-color: #CCC; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+  .btn-primary:hover { background: #D63D56; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .stat-card .label { font-size: 13px; color: var(--text-secondary); font-weight: 400; }
+  .stat-card .value { font-size: 32px; font-weight: 700; margin-top: 6px; line-height: 1; }
+  .stat-card .change { font-size: 12px; margin-top: 6px; font-weight: 500; }
+  .stat-card .change.up { color: var(--green); }
+  .stat-card .change.down { color: var(--accent); }
+
+  .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .section-header h2 { font-size: 18px; font-weight: 600; }
+  .tabs { display: flex; gap: 4px; background: var(--bg); border-radius: var(--radius-sm); padding: 3px; border: 1px solid var(--border); }
+  .tab { padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; color: var(--text-secondary); transition: all 0.15s; border: none; background: transparent; font-family: inherit; }
+  .tab.active { background: white; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+
+  .brand-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .brand-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; transition: all 0.2s; cursor: pointer; }
+  .brand-card:hover { border-color: #CCC; box-shadow: 0 4px 16px rgba(0,0,0,0.05); transform: translateY(-1px); }
+  .brand-top { display: flex; justify-content: space-between; align-items: center; }
+  .brand-info { display: flex; gap: 14px; align-items: center; }
+  .brand-avatar { width: 48px; height: 48px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; }
+  .brand-name { font-size: 16px; font-weight: 600; }
+  .brand-desc { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+  .badge { font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+  .badge-green { background: var(--green-light); color: #059669; }
+  .badge-orange { background: var(--orange-light); color: #D97706; }
+  .badge-red { background: var(--accent-light); color: var(--accent); }
+  .brand-metrics { display: flex; gap: 24px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-secondary); }
+  .brand-metrics .metric { display: flex; align-items: center; gap: 6px; }
+  .brand-metrics .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .brand-actions { display: flex; gap: 8px; margin-right: auto; }
+  .btn-sm { padding: 6px 14px; font-size: 12px; border-radius: 6px; border: 1px solid var(--border); background: transparent; font-family: inherit; font-weight: 500; cursor: pointer; color: var(--text-secondary); transition: all 0.15s; }
+  .btn-sm:hover { background: var(--bg); color: var(--text); }
+
+  .alerts-section { margin-top: 32px; }
+  .alert-card { background: var(--card); border: 1px solid var(--border); border-right: 3px solid var(--accent); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .alert-card .alert-content { display: flex; gap: 12px; align-items: center; }
+  .alert-card .alert-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-light); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .alert-card .alert-text h4 { font-size: 14px; font-weight: 600; }
+  .alert-card .alert-text p { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+  .alert-time { font-size: 12px; color: var(--text-secondary); }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-right: 0; padding: 20px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <span>SI</span>
+      Social Intel
+    </div>
+    <nav>
+      <a href="#" class="active"><span class="icon">&#9632;</span> דשבורד</a>
+      <a href="#"><span class="icon">&#9733;</span> מותגים</a>
+      <a href="#"><span class="icon">&#9881;</span> מתחרים</a>
+      <a href="#"><span class="icon">&#9888;</span> התראות <span style="background:var(--accent);color:white;font-size:11px;padding:2px 7px;border-radius:10px;margin-right:auto">3</span></a>
+      <a href="#"><span class="icon">&#9776;</span> דוחות</a>
+      <a href="#"><span class="icon">&#9881;</span> הגדרות</a>
+    </nav>
+    <div class="user-section">
+      <div class="user-avatar">S</div>
+      <div class="user-info">
+        <div class="name">Saar</div>
+        <div>admin</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="header">
+      <div>
+        <h1>דשבורד ראשי</h1>
+        <p>סקירה של כל המותגים, המתחרים, והתובנות שלך</p>
+      </div>
+      <div class="actions">
+        <button class="btn">&#8635; רענן נתונים</button>
+        <button class="btn btn-primary">+ מותג חדש</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="label">מותגים פעילים</div>
+        <div class="value">7</div>
+        <div class="change up">+2 החודש</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">מתחרים במעקב</div>
+        <div class="value">21</div>
+        <div class="change up">3 לכל מותג</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">פוסטים שנותחו</div>
+        <div class="value">483</div>
+        <div class="change up">+127 השבוע</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">התראות חדשות</div>
+        <div class="value" style="color: var(--accent)">3</div>
+        <div class="change down">דורשות תשומת לב</div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2>המותגים שלי</h2>
+      <div class="tabs">
+        <button class="tab active">הכל</button>
+        <button class="tab">דורשי תשומת לב</button>
+        <button class="tab">עודכנו לאחרונה</button>
+      </div>
+    </div>
+
+    <div class="brand-list">
+
+      <div class="brand-card">
+        <div class="brand-top">
+          <div class="brand-info">
+            <div class="brand-avatar" style="background:#EEEDFE;color:#534AB7;">C</div>
+            <div>
+              <div class="brand-name">Castro</div>
+              <div class="brand-desc">אופנה — הגדלת מודעות + לידים</div>
+            </div>
+          </div>
+          <span class="badge badge-green">&#10003; מעודכן — לפני 3 שעות</span>
+        </div>
+        <div class="brand-metrics">
+          <div class="metric">3 מתחרים</div>
+          <div class="metric">75 פוסטים נותחו</div>
+          <div class="metric"><span class="dot" style="background:var(--accent)"></span> 2 התראות חדשות</div>
+          <div class="brand-actions">
+            <button class="btn-sm">צפה בניתוח</button>
+            <button class="btn-sm">דף מסקנות</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-top">
+          <div class="brand-info">
+            <div class="brand-avatar" style="background:#E1F5EE;color:#0F6E56;">F</div>
+            <div>
+              <div class="brand-name">Fabletics Israel</div>
+              <div class="brand-desc">ספורט — מכירות + מודעות מותג</div>
+            </div>
+          </div>
+          <span class="badge badge-green">&#10003; מעודכן — לפני 6 שעות</span>
+        </div>
+        <div class="brand-metrics">
+          <div class="metric">3 מתחרים</div>
+          <div class="metric">68 פוסטים נותחו</div>
+          <div class="metric">אין התראות חדשות</div>
+          <div class="brand-actions">
+            <button class="btn-sm">צפה בניתוח</button>
+            <button class="btn-sm">דף מסקנות</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-card">
+        <div class="brand-top">
+          <div class="brand-info">
+            <div class="brand-avatar" style="background:#FAECE7;color:#993C1D;">G</div>
+            <div>
+              <div class="brand-name">GoNature</div>
+              <div class="brand-desc">טבע ואקולוגיה — בניית קהילה + חינוך</div>
+            </div>
+          </div>
+          <span class="badge badge-orange">&#9203; ממתין לעדכון — יומיים</span>
+        </div>
+        <div class="brand-metrics">
+          <div class="metric">3 מתחרים</div>
+          <div class="metric">42 פוסטים נותחו</div>
+          <div class="metric"><span class="dot" style="background:var(--orange)"></span> 1 התראה חדשה</div>
+          <div class="brand-actions">
+            <button class="btn-sm">צפה בניתוח</button>
+            <button class="btn-sm">דף מסקנות</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="alerts-section">
+      <div class="section-header">
+        <h2>התראות אחרונות</h2>
+        <button class="btn-sm">סמן הכל כנקרא</button>
+      </div>
+      <div style="margin-top: 12px;">
+        <div class="alert-card">
+          <div class="alert-content">
+            <div class="alert-icon">&#128293;</div>
+            <div class="alert-text">
+              <h4>קמפיין חדש — Renuar</h4>
+              <p>מתחרה של Castro העלה קמפיין קיץ חדש עם 8 פוסטים ב-48 שעות, פורמט קרוסלה חדש</p>
+            </div>
+          </div>
+          <div class="alert-time">לפני שעה</div>
+        </div>
+        <div class="alert-card">
+          <div class="alert-content">
+            <div class="alert-icon">&#128200;</div>
+            <div class="alert-text">
+              <h4>טרנד מזוהה — TikTok</h4>
+              <p>פורמט GRWM חדש עולה בטרנד בקטגוריית האופנה, 3 מתחרים כבר אימצו</p>
+            </div>
+          </div>
+          <div class="alert-time">לפני 4 שעות</div>
+        </div>
+        <div class="alert-card" style="border-right-color: var(--orange);">
+          <div class="alert-content">
+            <div class="alert-icon" style="background: var(--orange-light);">&#9888;</div>
+            <div class="alert-text">
+              <h4>פער תוכן — GoNature</h4>
+              <p>מתחרים מייצרים תוכן UGC בקצב גבוה, אתה עדיין לא עושה תוכן כזה</p>
+            </div>
+          </div>
+          <div class="alert-time">אתמול</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+document.querySelectorAll('.brand-card').forEach(card => {
+  card.addEventListener('click', (e) => {
+    if (e.target.tagName === 'BUTTON') return;
+    card.style.borderColor = '#E94560';
+    setTimeout(() => { card.style.borderColor = ''; }, 600);
+  });
+});
+</script>
+</body>
+</html>
